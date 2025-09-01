@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mobile App Prototype — Detailing (iPhone 14 Pro Max)</title>
+  <style>
+    :root{
+      --primary:#2F6FED;
+      --bg:#F7F7FA;
+      --text:#111111;
+      --muted:#667085;
+      --border:#E5E7EB;
+      --danger:#E54646;
+      --radius:14px;
+      --shadow:0 8px 24px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      font:16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      padding:24px;
+    }
+    .phone{
+      width:430px; height:932px;
+      background:#fff;
+      border-radius:36px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      display:flex; flex-direction:column;
+    }
+    header{
+      padding:20px 20px 12px;
+      border-bottom:1px solid var(--border);
+      display:flex; align-items:center; gap:12px;
+      min-height:64px;
+    }
+    header h1{font-size:20px; margin:0 0 0 4px;}
+    .content{flex:1; overflow:auto; padding:20px; background:#fff;}
+    .stack{display:flex; flex-direction:column; gap:12px;}
+    .muted{color:var(--muted); font-size:14px}
+    .input{display:flex; flex-direction:column; gap:8px}
+    .input label{font-size:12px; color:var(--muted)}
+    .input input{
+      height:52px; border:1px solid var(--border);
+      border-radius:12px; padding:0 14px; outline:none;
+    }
+    .btn{
+      height:56px; border:none; border-radius:14px;
+      background:var(--primary); color:#fff; font-weight:600; cursor:pointer;
+    }
+    .btn.secondary{background:#EEF2FF; color:var(--primary)}
+    .btn.danger{background:var(--danger)}
+    .center{display:flex; align-items:center; justify-content:center}
+    .hero{height:60vh; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px}
+    .logo{font-weight:800; font-size:30px; letter-spacing:.8px}
+    .card{
+      border:1px solid var(--border); border-radius:16px; padding:14px;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .tabs{
+      height:92px; display:flex; align-items:center; justify-content:space-around;
+      border-top:1px solid var(--border); background:#fff;
+      padding-bottom:12px;
+    }
+    .tab{display:flex; flex-direction:column; align-items:center; gap:6px; font-size:12px; color:var(--muted); cursor:pointer}
+    .tab.active{color:var(--primary)}
+    .hidden{display:none !important}
+    .checkbox{display:flex; align-items:center; gap:10px; font-size:14px; color:var(--muted)}
+    .checkbox input{width:18px; height:18px}
+    .price{font-weight:700}
+    .toolbar{position:sticky; top:0; background:#fff; z-index:2}
+  </style>
+</head>
+<body>
+  <div class="phone" role="application" aria-label="Mobile Prototype iPhone 14 Pro Max">
+    <!-- Splash -->
+    <section id="splash" class="screen">
+      <div class="content center hero">
+        <div class="logo">DETAILING</div>
+        <div class="muted">Подготовка авто к идеалу</div>
+        <button class="btn" style="margin-top:24px" onclick="go('login')">Продолжить</button>
+      </div>
+      <nav class="tabs center muted">Заставка</nav>
+    </section>
+
+    <!-- Login -->
+    <section id="login" class="screen hidden">
+      <header class="toolbar"><h1>Вход</h1></header>
+      <div class="content">
+        <div class="stack">
+          <div class="input"><label>Email</</label><input type="email" placeholder="example@mail.com"></div>
+          <div class="input"><label>Пароль</label><input type="password" placeholder="••••••••"></div>
+          <div class="muted" style="text-align:right; margin-top:-4px; cursor:pointer">Забыли пароль?</div>
+          <button class="btn" onclick="go('home')">Войти</button>
+          <button class="btn secondary" onclick="go('register')">Зарегистрироваться</button>
+        </div>
+      </div>
+      <nav class="tabs center muted">Авторизация</nav>
+    </section>
+
+    <!-- Register -->
+    <section id="register" class="screen hidden">
+      <header class="toolbar"><h1>Регистрация</h1></header>
+      <div class="content">
+        <div class="stack">
+          <p class="muted">Создайте аккаунт, чтобы продолжить</p>
+          <div class="input"><label>Имя</label><input placeholder="Иван"></div>
+          <div class="input"><label>Email</label><input type="email" placeholder="example@mail.com"></div>
+          <div class="input"><label>Пароль</label><input type="password" placeholder="Придумайте пароль"></div>
+          <div class="input"><label>Подтверждение пароля</label><input type="password" placeholder="Повторите пароль"></div>
+          <label class="checkbox"><input type="checkbox"> Согласен с условиями и политикой</label>
+          <button class="btn" onclick="go('home')">Зарегистрироваться</button>
+          <div class="center muted">Уже есть аккаунт? <a href="#" onclick="go('login')" style="margin-left:6px; color:var(--primary); text-decoration:none">Войти</a></div>
+        </div>
+      </div>
+      <nav class="tabs center muted">Регистрация</nav>
+    </section>
+
+    <!-- Home -->
+    <section id="home" class="screen hidden">
+      <header class="toolbar"><h1>Главная</h1></header>
+      <div class="content">
+        <div class="grid">
+          <article class="card">
+            <strong>Детейлинг Light</strong>
+            <div class="muted">Экспресс-уход</div>
+            <div class="price">2 990 ₽</div>
+            <button class="btn" onclick="go('cart')">В корзину</button>
+          </article>
+          <article class="card">
+            <strong>Детейлинг Pro</strong>
+            <div class="muted">Глубокая очистка</div>
+            <div class="price">6 900 ₽</div>
+            <button class="btn" onclick="go('cart')">В корзину</button>
+          </article>
+          <article class="card">
+            <strong>Полировка</strong>
+            <div class="muted">Удаление царапин</div>
+            <div class="price">4 500 ₽</div>
+            <button class="btn" onclick="go('cart')">В корзину</button>
+          </article>
+          <article class="card">
+            <strong>Химчистка салона</strong>
+            <div class="muted">Комплексно</div>
+            <div class="price">5 200 ₽</div>
+            <button class="btn" onclick="go('cart')">В корзину</button>
+          </article>
+        </div>
+      </div>
+      <nav class="tabs">
+        <div class="tab active" onclick="go('home')">🏠 <span>Главная</span></div>
+        <div class="tab" onclick="alert('Экрана поиска пока нет. Скажи — добавлю.')">🔎 <span>Поиск</span></div>
+        <div class="tab" onclick="go('cart')">🛒 <span>Корзина</span></div>
+        <div class="tab" onclick="go('profile')">👤 <span>Профиль</span></div>
+      </nav>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile" class="screen hidden">
+      <header class="toolbar"><h1>Личный кабинет</h1></header>
+      <div class="content">
+        <div class="stack">
+          <div class="center" style="gap:16px; margin-bottom:8px">
+            <div style="width:80px;height:80px;border-radius:50%;background:#EEF2FF" aria-hidden="true"></div>
+            <div>
+              <div style="font-weight:700">Иван Иванов</div>
+              <div class="muted">ivan@example.com</div>
+            </div>
+          </div>
+          <div class="card">История заказов</div>
+          <div class="card">Способы оплаты</div>
+          <div class="card">Настройки</div>
+          <button class="btn danger">Выйти</button>
+        </div>
+      </div>
+      <nav class="tabs">
+        <div class="tab" onclick="go('home')">🏠 <span>Главная</span></div>
+        <div class="tab" onclick="alert('Экрана поиска пока нет. Скажи — добавлю.')">🔎 <span>Поиск</span></div>
+        <div class="tab" onclick="go('cart')">🛒 <span>Корзина</span></div>
+        <div class="tab active" onclick="go('profile')">👤 <span>Профиль</span></div>
+      </nav>
+    </section>
+
+    <!-- Cart -->
+    <section id="cart" class="screen hidden">
+      <header class="toolbar"><h1>Корзина</h1></header>
+      <div class="content">
+        <div class="stack">
+          <div class="card" style="display:flex;flex-direction:row;gap:12px;align-items:center">
+            <div style="width:64px;height:64px;border-radius:12px;background:#EEF2FF"></div>
+            <div style="flex:1">
+              <div>Детейлинг Pro</div>
+              <div class="muted">1 шт.</div>
+            </div>
+            <div class="price">6 900 ₽</div>
+          </div>
+          <div class="card" style="display:flex;justify-content:space-between">
+            <div>Итого</div><div class="price">6 900 ₽</div>
+          </div>
+          <button class="btn" onclick="alert('Чекаут не реализован. Скажи — добавлю экран оплаты.')">Оформить заказ</button>
+        </div>
+      </div>
+      <nav class="tabs">
+        <div class="tab" onclick="go('home')">🏠 <span>Главная</span></div>
+        <div class="tab" onclick="alert('Экрана поиска пока нет. Скажи — добавлю.')">🔎 <span>Поиск</span></div>
+        <div class="tab active" onclick="go('cart')">🛒 <span>Корзина</span></div>
+        <div class="tab" onclick="go('profile')">👤 <span>Профиль</span></div>
+      </nav>
+    </section>
+  </div>
+
+  <script>
+    const screens = ["splash","login","register","home","profile","cart"];
+    function go(id){
+      screens.forEach(s=>document.getElementById(s).classList.toggle('hidden', s!==id));
+      document.querySelectorAll('#'+id+' .tab').forEach(el=>el.classList.remove('active'));
+      const map = {home:0, cart:2, profile:3};
+      if(map[id]!==undefined){
+        const tabs = document.querySelectorAll('#'+id+' .tab');
+        if(tabs[map[id]]) tabs[map[id]].classList.add('active');
+      }
+      window.location.hash = id;
+    }
+    const initial = location.hash?.substring(1);
+    go(screens.includes(initial) ? initial : 'splash');
+  </script>
+</body>
+</html>
